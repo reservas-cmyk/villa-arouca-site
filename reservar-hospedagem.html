@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/motion.css">
 <style>
   .form-card {
     max-width: 560px;
@@ -74,12 +75,43 @@
   }
   .btn-booking:hover { background: var(--vinha); color: var(--branco); }
 </style>
+<link rel="canonical" href="https://villaarouca.com.br/reservar-hospedagem.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Villa Arouca">
+<meta property="og:url" content="https://villaarouca.com.br/reservar-hospedagem.html">
+<meta property="og:title" content="Reservar hospedagem | Villa Arouca">
+<meta property="og:description" content="Reserve sua estadia na Villa Arouca, Areal, Serra Fluminense.">
+<meta property="og:image" content="https://villaarouca.com.br/img/geral/og-villa-arouca.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2610776956103703');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2610776956103703&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><img src="img/geral/logo-vinicola-arouca.png" alt="Vinícola Arouca">Vinícola Arouca</a>
+    <a href="index.html" class="nav-logo"><img src="img/geral/logo-vinicola-arouca.webp" alt="Vinícola Arouca" width="96" height="96" decoding="async">Vinícola Arouca</a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
     <div class="nav-links">
       <a href="index.html">Início</a>
@@ -96,14 +128,9 @@
   <div class="container">
     <p class="eyebrow" style="text-align:center;">Hospedagem</p>
     <h2 style="text-align:center; margin-bottom:0.6rem;">Sua chegada à Villa Arouca</h2>
-    <p style="text-align:center; max-width:46ch; margin:0 auto 2.5rem;">Preencha os dados abaixo. A Central de Reservas responde com disponibilidade e valores.</p>
+    <p style="text-align:center; max-width:46ch; margin:0 auto 2.5rem;">Escolha as datas e veja disponibilidade e valores na hora, com reserva confirmada online.</p>
 
     <form id="form-reserva" class="form-card">
-      <div class="campo">
-        <label for="nome">Nome</label>
-        <input type="text" id="nome" required placeholder="Seu nome completo">
-      </div>
-
       <div class="linha-dupla">
         <div class="campo">
           <label for="checkin">Chegada</label>
@@ -120,17 +147,12 @@
         <input type="number" id="pessoas" min="1" max="4" required placeholder="Até 4 por cabana">
       </div>
 
-      <div class="campo">
-        <label for="obs">Observações (opcional)</label>
-        <textarea id="obs" rows="3" placeholder="Vai com pet? Alguma preferência?"></textarea>
-      </div>
-
-      <button type="submit" class="btn-enviar">Enviar solicitação</button>
+      <button type="submit" class="btn-enviar">Ver disponibilidade e reservar</button>
     </form>
 
     <div class="alt-reserva">
-      <p style="font-size:0.9rem; color:var(--tinta); opacity:0.75;">Prefere outro canal?</p>
-      <a href="#" id="link-booking" class="btn-booking" target="_blank" rel="noopener">Reservar pela Booking.com</a>
+      <p style="font-size:0.9rem; color:var(--tinta); opacity:0.75;">Prefere falar com a Central de Reservas?</p>
+      <a href="https://wa.me/5522999071437?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20uma%20cabana%20na%20Villa%20Arouca." class="btn-booking" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>
     </div>
   </div>
 </section>
@@ -177,12 +199,9 @@
 </a>
 
 <script src="js/nav.js" defer></script>
+<script src="js/motion.js" defer></script>
 <script>
-  var WHATSAPP_RESERVAS = "5522999071437";
-  var LINK_BOOKING = "https://www.booking.com/hotel/br/villa-arouca-areal.pt-br.html";
-
-  var linkBooking = document.getElementById('link-booking');
-  linkBooking.href = LINK_BOOKING;
+  var MOTOR_RESERVAS = "https://book.omnibees.com/hotel/53380/rateplan/1373152?lang=pt-BR";
 
   var checkinEl = document.getElementById('checkin');
   var checkoutEl = document.getElementById('checkout');
@@ -193,6 +212,7 @@
     return d.toISOString().split('T')[0];
   }
 
+  checkinEl.min = new Date().toISOString().split('T')[0];
   checkinEl.addEventListener('change', function () {
     if (checkinEl.value) {
       var minSaida = addDias(checkinEl.value, 1);
@@ -203,28 +223,15 @@
     }
   });
 
+  // Omnibees espera DDMMAAAA
+  function ddmmaaaa(d) { var p = d.split('-'); return p[2] + p[1] + p[0]; }
+
   document.getElementById('form-reserva').addEventListener('submit', function (e) {
     e.preventDefault();
-    var nome = document.getElementById('nome').value.trim();
-    var checkin = checkinEl.value;
-    var checkout = checkoutEl.value;
-    var pessoas = document.getElementById('pessoas').value;
-    var obs = document.getElementById('obs').value.trim();
-
-    function formatarData(d) {
-      if (!d) return '';
-      var partes = d.split('-');
-      return partes[2] + '/' + partes[1] + '/' + partes[0];
-    }
-
-    var mensagem = "Olá! Gostaria de reservar uma cabana na Villa Arouca.\n" +
-      "Nome: " + nome + "\n" +
-      "Chegada: " + formatarData(checkin) + "\n" +
-      "Saída: " + formatarData(checkout) + "\n" +
-      "Número de pessoas: " + pessoas +
-      (obs ? "\nObservações: " + obs : "");
-
-    var url = "https://wa.me/" + WHATSAPP_RESERVAS + "?text=" + encodeURIComponent(mensagem);
+    var url = MOTOR_RESERVAS +
+      "&CheckIn=" + ddmmaaaa(checkinEl.value) +
+      "&CheckOut=" + ddmmaaaa(checkoutEl.value) +
+      "&NRooms=1&ad=" + document.getElementById('pessoas').value + "&ch=0";
     window.open(url, '_blank');
   });
 </script>
